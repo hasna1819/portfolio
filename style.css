@@ -421,6 +421,210 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--purple-light); 
   max-width: 900px;
 }
 
+/* ---- TWO-COLUMN HERO LAYOUT ---- */
+.hero-content--two-col {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  max-width: 1200px;
+  text-align: left;
+}
+
+.hero-content--two-col .hero-title {
+  align-items: flex-start;
+}
+
+.hero-content--two-col .hero-subtitle {
+  justify-content: flex-start;
+}
+
+.hero-content--two-col .hero-desc {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.hero-content--two-col .hero-cta {
+  justify-content: flex-start;
+}
+
+.hero-content--two-col .hero-stats {
+  align-self: flex-start;
+}
+
+.hero-text {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+/* ---- HERO PROFILE PHOTO ---- */
+.hero-photo-wrap {
+  flex: 0 0 auto;
+  position: relative;
+  width: 320px;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: heroPhotoFloat 5s ease-in-out infinite;
+}
+
+@keyframes heroPhotoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* Outer glow */
+.hero-photo-glow {
+  position: absolute;
+  inset: -30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124,58,237,0.25) 0%, rgba(37,99,235,0.10) 40%, transparent 70%);
+  animation: heroGlowPulse 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes heroGlowPulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+/* Rotating ring */
+.hero-photo-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  padding: 3px;
+  background: conic-gradient(
+    from 0deg,
+    var(--purple) 0%,
+    var(--blue) 25%,
+    var(--cyan) 50%,
+    var(--purple-light) 75%,
+    var(--purple) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: heroRingSpin 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes heroRingSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Photo container (circle clip) */
+.hero-photo-container {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  background: rgba(13,13,26,0.6);
+  border: 2px solid rgba(124,58,237,0.25);
+  box-shadow:
+    inset 0 0 40px rgba(124,58,237,0.15),
+    0 0 50px rgba(124,58,237,0.15),
+    0 0 100px rgba(37,99,235,0.08);
+}
+
+.hero-photo-img {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+  /* To use a real photo, set:
+     background-image: url('your-photo.jpg');
+     background-size: cover;
+     background-position: center;
+  */
+}
+
+.hero-photo-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.hero-photo-placeholder {
+  width: 70%;
+  height: 70%;
+  filter: drop-shadow(0 0 20px rgba(124,58,237,0.4));
+}
+
+/* Status badge on photo */
+.hero-photo-status {
+  position: absolute;
+  bottom: 25px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(13,13,26,0.9);
+  border: 1px solid rgba(34,197,94,0.4);
+  border-radius: 50px;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #4ade80;
+  font-family: var(--mono);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  animation: statusFloat 3s ease-in-out infinite;
+  z-index: 3;
+}
+
+@keyframes statusFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Orbiting dots */
+.hero-photo-orbit {
+  position: absolute;
+  inset: -20px;
+  animation: heroRingSpin 12s linear infinite reverse;
+  pointer-events: none;
+}
+
+.orbit-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.orbit-dot-1 {
+  top: 15%;
+  left: 0;
+  background: var(--purple-light);
+  color: var(--purple-light);
+}
+
+.orbit-dot-2 {
+  bottom: 10%;
+  right: 5%;
+  background: var(--blue-light);
+  color: var(--blue-light);
+  width: 6px;
+  height: 6px;
+}
+
+.orbit-dot-3 {
+  top: 5%;
+  right: 20%;
+  background: var(--cyan);
+  color: var(--cyan);
+  width: 5px;
+  height: 5px;
+}
+
 /* Badge */
 .hero-badge {
   display: inline-flex;
@@ -1496,6 +1700,18 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--purple-light); 
   .about-visual { display: none; }
   .about-avatar-wrap { display: none; }
   .contact-grid { grid-template-columns: 1fr; }
+  .hero-content--two-col {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 40px;
+  }
+  .hero-content--two-col .hero-title { align-items: center; }
+  .hero-content--two-col .hero-subtitle { justify-content: center; }
+  .hero-content--two-col .hero-desc { margin: 0 auto 36px; }
+  .hero-content--two-col .hero-cta { justify-content: center; }
+  .hero-content--two-col .hero-stats { align-self: center; }
+  .hero-photo-wrap { width: 260px; height: 260px; }
+  .hero-photo-container { width: 230px; height: 230px; }
 }
 
 @media (max-width: 768px) {
@@ -1515,6 +1731,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--purple-light); 
   .nav-link { font-size: 16px; padding: 12px 16px; width: 100%; display: block; border-radius: 10px; }
   .nav-link:hover, .nav-link.active { background: rgba(124,58,237,0.1); }
 
+  /* Hero photo mobile */
+  .hero-photo-wrap { width: 220px; height: 220px; }
+  .hero-photo-container { width: 190px; height: 190px; }
+  .hero-photo-status { padding: 4px 10px; font-size: 10px; bottom: 15px; right: 5px; }
+  .hero-photo-orbit { display: none; }
+
   /* Disable heavy effects on mobile */
   .glitch::before, .glitch::after { display: none; }
   .skill-bar-fill { transition: width 0.8s ease; }
@@ -1531,4 +1753,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--purple-light); 
   .contact-form { padding: 20px; }
   .hero-subtitle { font-size: 15px; flex-direction: column; gap: 4px; }
   .footer-links { gap: 14px; }
+  .hero-photo-wrap { width: 180px; height: 180px; }
+  .hero-photo-container { width: 155px; height: 155px; }
 }

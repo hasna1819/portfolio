@@ -56,45 +56,71 @@
     <!-- Three.js canvas renders here -->
     <canvas id="hero-canvas"></canvas>
 
-    <div class="hero-content" id="hero-content">
-      <div class="hero-badge reveal-badge">
-        <span class="badge-dot"></span>
-        <span>Available for work</span>
-      </div>
-      <h1 class="hero-title" id="hero-title">
-        <span class="title-line">Hi, I'm</span>
-        <span class="title-name glitch" data-text="Hasna">Hasna</span>
-        <span class="title-role">Full Stack Developer</span>
-      </h1>
-      <div class="hero-subtitle">
-        <span class="subtitle-label">Specializing in</span>
-        <span id="typing-text" class="typing-text"></span>
-        <span class="cursor-blink">|</span>
-      </div>
-      <p class="hero-desc">
-        Crafting pixel-perfect, high-performance digital experiences that blend creativity with cutting-edge technology.
-      </p>
-      <div class="hero-cta">
-        <a href="#projects" class="btn btn-primary" id="cta-btn">
-          <span>View Projects</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="#contact" class="btn btn-outline">Let's Talk</a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat">
-          <span class="stat-num" data-target="3">0</span><span class="stat-plus">+</span>
-          <span class="stat-label">Years Exp.</span>
+    <div class="hero-content hero-content--two-col" id="hero-content">
+      <!-- Left: Text content -->
+      <div class="hero-text">
+        <div class="hero-badge reveal-badge">
+          <span class="badge-dot"></span>
+          <span>Available for work</span>
         </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <span class="stat-num" data-target="25">0</span><span class="stat-plus">+</span>
-          <span class="stat-label">Projects</span>
+        <h1 class="hero-title" id="hero-title">
+          <span class="title-line">Hi, I'm</span>
+          <span class="title-name glitch" data-text="Hasna">Hasna</span>
+          <span class="title-role">Full Stack Developer</span>
+        </h1>
+        <div class="hero-subtitle">
+          <span class="subtitle-label">Specializing in</span>
+          <span id="typing-text" class="typing-text"></span>
+          <span class="cursor-blink">|</span>
         </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <span class="stat-num" data-target="15">0</span><span class="stat-plus">+</span>
-          <span class="stat-label">Clients</span>
+        <p class="hero-desc">
+          Crafting pixel-perfect, high-performance digital experiences that blend creativity with cutting-edge technology.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary" id="cta-btn">
+            <span>View Projects</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#contact" class="btn btn-outline">Let's Talk</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-num" data-target="3">0</span><span class="stat-plus">+</span>
+            <span class="stat-label">Years Exp.</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num" data-target="25">0</span><span class="stat-plus">+</span>
+            <span class="stat-label">Projects</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num" data-target="15">0</span><span class="stat-plus">+</span>
+            <span class="stat-label">Clients</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Profile Photo -->
+      <div class="hero-photo-wrap">
+        <div class="hero-photo-glow"></div>
+        <div class="hero-photo-ring"></div>
+        <div class="hero-photo-container">
+          <!-- Replace this SVG with your photo: use <img src="your-photo.jpg" alt="Hasna" class="hero-photo-img" /> -->
+          <div class="hero-photo-img" id="hero-profile-photo">
+             <img src="./WhatsApp Image 2026-02-23 at 11.43.53 AM.jpeg" alt="Hasna" class="hero-photo-img" />
+          </div>
+        </div>
+        <!-- Floating status badge on photo -->
+        <div class="hero-photo-status">
+          <span class="badge-dot"></span>
+          <span>Online</span>
+        </div>
+        <!-- Decorative orbit dots -->
+        <div class="hero-photo-orbit">
+          <div class="orbit-dot orbit-dot-1"></div>
+          <div class="orbit-dot orbit-dot-2"></div>
+          <div class="orbit-dot orbit-dot-3"></div>
         </div>
       </div>
     </div>
