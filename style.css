@@ -5,30 +5,30 @@
 
 /* ---- CSS CUSTOM PROPERTIES ---- */
 :root {
-  --purple:       #7c3aed;
-  --purple-light: #a855f7;
-  --purple-dark:  #5b21b6;
-  --blue:         #2563eb;
-  --blue-light:   #60a5fa;
-  --cyan:         #06b6d4;
-  --bg:           #0a0a0f;
-  --bg-2:         #0d0d1a;
-  --surface:      rgba(255,255,255,0.04);
-  --surface-2:    rgba(255,255,255,0.08);
-  --border:       rgba(124,58,237,0.25);
-  --border-hover: rgba(124,58,237,0.6);
-  --text:         #f0f0ff;
-  --text-dim:     rgba(240,240,255,0.55);
-  --text-dimmer:  rgba(240,240,255,0.3);
-  --glass-bg:     rgba(13,13,26,0.7);
-  --glass-blur:   blur(20px);
-  --glow-purple:  0 0 30px rgba(124,58,237,0.4), 0 0 60px rgba(124,58,237,0.15);
-  --glow-blue:    0 0 30px rgba(37,99,235,0.4),  0 0 60px rgba(37,99,235,0.15);
-  --glow-sm:      0 0 15px rgba(124,58,237,0.5);
-  --radius-sm:    8px;
-  --radius:       16px;
-  --radius-lg:    24px;
-  --transition:   all 0.3s cubic-bezier(0.4,0,0.2,1);
+  --purple:       #ffffff;
+  --purple-light: #ffffff;
+  --purple-dark:  #b0b0b0;
+  --blue:         #d0d0d0;
+  --blue-light:   #ffffff;
+  --cyan:         #cccccc;
+  --bg:           #121212;
+  --bg-2:         #1e1e1e;
+  --surface:      rgba(255,255,255,0.03);
+  --surface-2:    rgba(255,255,255,0.05);
+  --border:       rgba(255,255,255,0.1);
+  --border-hover: rgba(255,255,255,0.3);
+  --text:         #fbfbfb;
+  --text-dim:     rgb(255, 255, 255);
+  --text-dimmer:  rgba(255,255,255,0.3);
+  --glass-bg:     rgba(18,18,18,0.8);
+  --glass-blur:   blur(12px);
+  --glow-purple:  none;
+  --glow-blue:    none;
+  --glow-sm:      none;
+  --radius-sm:    0px;
+  --radius:       0px;
+  --radius-lg:    0px;
+  --transition:   all 0.4s ease;
   --font:         'Sora', sans-serif;
   --mono:         'Fira Code', monospace;
 }
@@ -38,6 +38,10 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #fbfbfb;
 }
 
 html {
@@ -87,10 +91,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--purple-light); 
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, var(--purple-light), var(--blue-light));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #ffffff;
 }
 
 .glass {
@@ -489,7 +490,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--purple-light); 
 }
 
 /* Rotating ring */
-.hero-photo-ring {
+/* .hero-photo-ring {
   position: absolute;
   inset: -8px;
   border-radius: 50%;
@@ -507,14 +508,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--purple-light); 
   mask-composite: exclude;
   animation: heroRingSpin 6s linear infinite;
   pointer-events: none;
-}
+} */
 
 @keyframes heroRingSpin {
   to { transform: rotate(360deg); }
 }
 
 /* Photo container (circle clip) */
-.hero-photo-container {
+/* .hero-photo-container {
   width: 280px;
   height: 280px;
   border-radius: 50%;
@@ -526,7 +527,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--purple-light); 
     inset 0 0 40px rgba(124,58,237,0.15),
     0 0 50px rgba(124,58,237,0.15),
     0 0 100px rgba(37,99,235,0.08);
-}
+} */
 
 .hero-photo-img {
   width: 100%;
@@ -1394,10 +1395,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--purple-light); 
 }
 
 .proj-btn-live {
-  background: linear-gradient(135deg, var(--purple), var(--blue));
-  color: white;
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #ffffff;
 }
-.proj-btn-live:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: var(--glow-sm); }
+.proj-btn-live:hover { background: #000000; color: #ffffff; transform: translateY(-2px); box-shadow: 0 0 10px rgba(255,255,255,0.5); }
 
 .proj-btn-github {
   background: rgba(255,255,255,0.06);
@@ -1697,8 +1699,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--purple-light); 
 @media (max-width: 1024px) {
   .projects-grid { grid-template-columns: 1fr 1fr; }
   .about-grid { grid-template-columns: 1fr; gap: 40px; }
-  .about-visual { display: none; }
-  .about-avatar-wrap { display: none; }
+  .about-visual { display: flex; transform: scale(0.9); margin-bottom: -20px; }
+  .about-avatar-wrap { display: block; margin: 0 auto; }
   .contact-grid { grid-template-columns: 1fr; }
   .hero-content--two-col {
     flex-direction: column-reverse;
